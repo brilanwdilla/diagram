@@ -1,0 +1,19 @@
+sequenceDiagram
+    actor Pasien
+    participant Petugas
+    participant AdminSistem
+    participant Dokter
+    participant JanjiTamu
+    participant RekamMedis
+
+    Pasien->>Petugas: mendaftar()
+    Petugas->>AdminSistem: verifikasiData()
+    AdminSistem-->>Petugas: data terverifikasi
+    Petugas->>Pasien: buatKartuPasien()
+
+    Pasien->>Dokter: lihatJadwal()
+    Pasien->>JanjiTamu: buatJanji()
+    JanjiTamu->>Dokter: updateStatus(janji)
+
+    Dokter->>RekamMedis: tulisRekam()
+    RekamMedis-->>Pasien: lihatHasil()
